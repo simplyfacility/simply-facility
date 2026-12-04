@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMPLY FACILITY - Personal Concierge & Home Services</title>
+<style>
+:root { --primary: #0f172a; --secondary: #1e40af; --gold: #e5b869; --whatsapp: #25d366; --paypal: #0070ba; --bg: #f8fafc; --text: #1e293b; }
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+header { background: var(--primary); color: white; padding: 12px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.header-top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-title { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
+.brand-sub { font-size: 0.62rem; color: #cbd5e1; text-transform: uppercase; display: block; margin-top: 2px; }
+.brand-slogan { font-size: 0.78rem; color: var(--gold); font-style: italic; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; }
+.mode-btn { background: var(--gold); color: #0f172a; border: none; padding: 7px 12px; border-radius: 20px; font-weight: bold; font-size: 0.78rem; cursor: pointer; }
+.container { max-width: 500px; margin: 0 auto; padding: 16px; }
+.card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+h2 { font-size: 1.1rem; margin-top: 0; color: var(--primary); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.service-btn { background: white; border: 2px solid #e2e8f0; border-radius: 14px; padding: 18px 10px; text-align: center; cursor: pointer; }
+.service-btn.active { border-color: var(--secondary); background: #eff6ff; }
+.service-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+.service-title { font-weight: bold; font-size: 0.95rem; }
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+input, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px; font-size: 1rem; }
+.btn-main { display: block; width: 100%; background: var(--secondary); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; }
+.btn-pay { display: block; width: 100%; background: #16a34a; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin-top: 8px; text-align: center; text-decoration: none; }
+.btn-paypal { display: block; width: 100%; background: var(--paypal); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin-top: 8px; text-align: center; text-decoration: none; }
+.sub-box { border: 2px solid var(--gold); background: #fffbeb; }
+.badge { background: var(--gold); color: #0f172a; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
+.sub-note { font-size: 0.78rem; color: #64748b; margin-top: 4px; margin-bottom: 12px; font-style: italic; }
+.task-item { border-left: 4px solid var(--secondary); padding-left: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
+.status { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; background: #e0f2fe; color: #0369a1; }
+.status.done { background: #dcfce7; color: #15803d; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 10px 16px; display: flex; gap: 10px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 99; max-width: 500px; margin: 0 auto; }
+.btn-wa { flex: 1; background: var(--whatsapp); color: white; text-decoration: none; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 0.95rem; }
+.btn-call { flex: 1; background: var(--primary); color: white; text-decoration: none; text-align: center; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 0.95rem; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="brand">
+            <svg width="38" height="38" viewBox="0 0 100 100" fill="none">
+                <rect width="100" height="100" rx="18" fill="#ffffff"/>
+                <path d="M18 45L50 20L82 45" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27 40V76H73V40" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M38 52L49 63L76 34" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="40,36 50,42 40,48" fill="#d9a05b"/>
+                <polygon points="60,36 50,42 60,48" fill="#d9a05b"/>
+                <circle cx="50" cy="42" r="2.5" fill="#d9a05b"/>
+            </svg>
+            <div>
+                <h1 class="brand-title" id="app-title">SIMPLY FACILITY</h1>
+                <span class="brand-sub">Personal Concierge & Home Services</span>
+            </div>
+        </div>
+        <button type="button" class="mode-btn" onclick="cambiaVista()" id="mode-toggle">Area Operatore</button>
+    </div>
+    <div class="brand-slogan">“Quando il tempo non c'è... Simply Facility lo trova per te”</div>
+</header>
+
+<div class="container" id="client-view">
+    <h2>Di cosa hai bisogno oggi?</h2>
+    <div class="grid">
+        <div class="service-btn active" onclick="scegliServizio('Spesa & Farmacia', this)">
+            <span class="service-icon">🛒</span>
+            <span class="service-title">Spesa & Farmacia</span>
+        </div>
+        <div class="service-btn" onclick="scegliServizio('Posta & Commissioni', this)">
+            <span class="service-icon">✉️</span>
+            <span class="service-title">Posta & Uffici</span>
+        </div>
+        <div class="service-btn" onclick="scegliServizio('Consulenza Tecnici', this)">
+            <span class="service-icon">🔧</span>
+            <span class="service-title">Idraulico / Elettricista</span>
+        </div>
+        <div class="service-btn" onclick="scegliServizio('Altro Aiuto', this)">
+            <span class="service-icon">🤝</span>
+            <span class="service-title">Altro Aiuto</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Richiedi un intervento</h2>
+        <label>Servizio selezionato</label>
+        <input type="text" id="selected-service" value="Spesa & Farmacia" readonly>
+
+        <label>Il tuo Nome e Indirizzo</label>
+        <input type="text" id="client-name" placeholder="Es. Mario Rossi - Via Roma 10">
+
+        <label>Cosa possiamo fare per te?</label>
+        <textarea id="task-desc" rows="3" placeholder="Es. Ritirare medicine in farmacia e prendere pane e latte..."></textarea>
+
+        <label>Quando ti serve?</label>
+        <input type="text" id="task-time" placeholder="Es. Oggi entro le 17:00">
+
+        <button type="button" class="btn-main" onclick="inviaRichiesta()">Invia Richiesta via WhatsApp</button>
+    </div>
+
+    <div class="card">
+        <h2>Le tue richieste e pagamenti</h2>
+        <div id="client-list">
+            <p style="color:#64748b; font-size:0.9rem;">Nessuna richiesta attiva al momento.</p>
+        </div>
+    </div>
+
+    <div class="card sub-box">
+        <span class="badge">PIANO MENSILE</span>
+        <h2 style="margin-top:8px;">Abbonamento Simply Facility</h2>
+        <p style="font-size:0.95rem; margin: 6px 0 2px 0;"><strong>59 € per 4 commissioni fast</strong> (spesa, posta, farmacia) + ricerca prioritaria di tecnici verificati.</p>
+        <p class="sub-note">*Condizioni: max 20 minuti a commissione entro un raggio di 10 km.</p>
+        <a href="https://wa.me." class="btn-main" style="background:#d97706;">Attiva su WhatsApp (59€/mese)</a>
+        <a href="https://paypal.com" class="btn-paypal">🅿️ Paga Abbonamento con PayPal (59€)</a>
+    </div>
+</div>
+
+<div class="container hidden" id="admin-view">
+    <div class="card">
+        <h2>📋 Gestione Interventi</h2>
+        <p style="font-size:0.85rem; color:#64748b;">Inserisci il costo del servizio e l'eventuale scontrino anticipato per inviare il pagamento al cliente.</p>
+        <div id="admin-list">
+            <p style="color:#64748b; font-size:0.9rem;">Ancora nessuna richiesta ricevuta.</p>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    <a href="https://wa.me" class="btn-wa">💬 WhatsApp</a>
+    <a href="tel:+393930359947" class="btn-call">📞 Chiama Ora</a>
+</div>
+
+<script>
+var isAdmin = false;
+var requests = [];
+
+function cambiaVista() {
+    isAdmin = !isAdmin;
+    document.getElementById("client-view").classList.toggle("hidden", isAdmin);
+    document.getElementById("admin-view").classList.toggle("hidden", !isAdmin);
+    document.getElementById("mode-toggle").innerText = isAdmin ? "Vista Cliente" : "Area Operatore";
+    document.getElementById("app-title").innerText = isAdmin ? "SIMPLY FACILITY Admin" : "SIMPLY FACILITY";
+}
+
+function scegliServizio(nome, elemento) {
+    document.getElementById("selected-service").value = nome;
+    var btns = document.querySelectorAll(".service-btn");
+    for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove("active");
+    }
+    elemento.classList.add("active");
+}
+
+function inviaRichiesta() {
+    var service = document.getElementById("selected-service").value;
+    var name = document.getElementById("client-name").value;
